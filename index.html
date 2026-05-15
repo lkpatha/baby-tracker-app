@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ff69b4">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <title>Baby Health & Growth Tracker</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Flatpickr for custom date formats -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i data-lucide="baby" class="logo-icon"></i>
+                <h2>BabyTracker</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</li>
+                <li data-target="profile"><i data-lucide="user"></i> Profile</li>
+                <li data-target="growth"><i data-lucide="line-chart"></i> Growth</li>
+                <li data-target="milestones"><i data-lucide="award"></i> Milestones</li>
+                <li data-target="vaccinations"><i data-lucide="syringe"></i> Vaccinations</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar (Mobile Menu Toggle) -->
+            <header class="top-bar">
+                <button id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+                <h1 id="page-title">Dashboard</h1>
+            </header>
+
+            <!-- Views -->
+            <div id="views-container">
+                
+                <!-- Dashboard View -->
+                <section id="dashboard" class="view active-view">
+                    <div class="summary-card glassmorphism">
+                        <div class="profile-summary">
+                            <div class="avatar-placeholder">
+                                <i data-lucide="baby" size="48"></i>
+                            </div>
+                            <div class="info">
+                                <h2 id="dash-name">Welcome!</h2>
+                                <p id="dash-age">Please setup the baby profile to start tracking.</p>
+                                <p id="dash-parents" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 5px;"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dash-widget glassmorphism" onclick="app.navigateTo('growth')">
+                            <h3><i data-lucide="scale"></i> Measurements</h3>
+                            <div id="dash-measurements-list" class="widget-details"></div>
+                        </div>
+                        <div class="dash-widget glassmorphism" onclick="app.navigateTo('milestones')">
+                            <h3><i data-lucide="award"></i> Current Milestone</h3>
+                            <p id="dash-milestone-progress">--% Completed</p>
+                            <div id="dash-milestone-details" class="widget-details"></div>
+                        </div>
+                        <div class="dash-widget glassmorphism" onclick="app.navigateTo('vaccinations')">
+                            <h3><i data-lucide="syringe"></i> Next Vaccine</h3>
+                            <p id="dash-next-vaccine">None upcoming</p>
+                            <div id="dash-vaccine-details" class="widget-details"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile View -->
+                <section id="profile" class="view">
+                    <div class="form-card glassmorphism">
+                        <h2>My Health Record</h2>
+                        <form id="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Baby Name</label>
+                                    <input type="text" id="prof-name" placeholder="Enter name">
+                                </div>
+                                <div class="form-group">
+                                    <label>MR No.</label>
+                                    <input type="text" id="prof-mrno" placeholder="e.g. 940492">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Date of Birth</label>
+                                    <input type="text" id="prof-dob" class="date-picker" placeholder="Select date...">
+                                </div>
+                                <div class="form-group">
+                                    <label>Birth Weight (kg)</label>
+                                    <input type="number" step="0.01" id="prof-birth-weight" placeholder="e.g. 2.74">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Gender</label>
+                                    <select id="prof-gender">
+                                        <option value="FEMALE">Female</option>
+                                        <option value="MALE">Male</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Length at Birth (cm)</label>
+                                    <input type="number" step="0.1" id="prof-length" placeholder="e.g. 49">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Mother's Name</label>
+                                    <input type="text" id="prof-mother-name" placeholder="Enter name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Mother's MR No.</label>
+                                    <input type="text" id="prof-mother-mrno">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Father's Name</label>
+                                    <input type="text" id="prof-father-name" placeholder="Enter name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Mobile No.</label>
+                                    <input type="tel" id="prof-mobile">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Save Profile</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Growth View -->
+                <section id="growth" class="view">
+                    <div class="growth-controls glassmorphism">
+                        <h3>Add Measurement</h3>
+                        <form id="growth-form" class="inline-form">
+                            <input type="text" id="measure-date" class="date-picker" placeholder="Select Date" required>
+                            <input type="number" step="0.01" id="measure-weight" placeholder="Weight (kg)">
+                            <input type="number" step="0.1" id="measure-height" placeholder="Height (cm)">
+                            <input type="number" step="0.1" id="measure-hc" placeholder="Head Circ. (cm)">
+                            <button type="submit" class="btn-primary">Add</button>
+                        </form>
+                    </div>
+                    
+                    <div class="charts-container">
+                        <div class="chart-wrapper glassmorphism">
+                            <h3>Weight vs Age</h3>
+                            <canvas id="weightChart"></canvas>
+                        </div>
+                        <div class="chart-wrapper glassmorphism">
+                            <h3>Height/Length vs Age</h3>
+                            <canvas id="heightChart"></canvas>
+                        </div>
+                        <div class="chart-wrapper glassmorphism">
+                            <h3>Head Circumference vs Age</h3>
+                            <canvas id="hcChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Milestones View -->
+                <section id="milestones" class="view">
+                    <div class="milestones-header">
+                        <h2>Developmental Journey</h2>
+                        <select id="milestone-age-filter" class="styled-select">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div id="milestones-container" class="milestones-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Vaccinations View -->
+                <section id="vaccinations" class="view">
+                    <div class="vaccine-header">
+                        <h2>Immunization Schedule</h2>
+                        <p>Based on IAP/WHO Recommendations</p>
+                    </div>
+                    <div class="timeline" id="vaccine-timeline">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
